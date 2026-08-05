@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="RangeWeapon" load_steps=2 format=3 uid="uid://ca7701fklpsvx"]
+
+[ext_resource type="Script" uid="uid://du7kjn4ll1wf" path="res://scripts/resources/weapon/RangeWeapon.cs" id="1_slsib"]
+
+[resource]
+script = ExtResource("1_slsib")
+Speed_Bullet = 400.0
+Weapon_Name = "Shotgun"
+Damage = 2
+metadata/_custom_type_script = "uid://du7kjn4ll1wf"
