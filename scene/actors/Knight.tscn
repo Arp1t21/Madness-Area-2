@@ -1,0 +1,73 @@
+[gd_scene load_steps=11 format=3 uid="uid://dev6hl2h71sls"]
+
+[ext_resource type="Script" uid="uid://cqwj55pu62m55" path="res://scripts/entity/player/Player.cs" id="1_c201f"]
+[ext_resource type="Texture2D" uid="uid://e1m74t117g4r" path="res://assets/sprites/entities/characters/knight_f_idle_anim_f0.png" id="1_l2w11"]
+[ext_resource type="Texture2D" uid="uid://u5hog4cbgd84" path="res://assets/sprites/entities/characters/knight_f_idle_anim_f1.png" id="2_c201f"]
+[ext_resource type="Texture2D" uid="uid://cud1p12nkjsn1" path="res://assets/sprites/entities/characters/knight_f_idle_anim_f2.png" id="3_xna1j"]
+[ext_resource type="Texture2D" uid="uid://bhffwv5a8t6nb" path="res://assets/sprites/entities/characters/knight_f_idle_anim_f3.png" id="4_1naxn"]
+[ext_resource type="Texture2D" uid="uid://cyuj3ic3ma450" path="res://assets/sprites/entities/characters/knight_f_run_anim_f0.png" id="5_fd7jq"]
+[ext_resource type="Texture2D" uid="uid://bneexs4sr680m" path="res://assets/sprites/entities/characters/knight_f_run_anim_f1.png" id="6_0810f"]
+[ext_resource type="Texture2D" uid="uid://c1dlrmkyn6rfk" path="res://assets/sprites/entities/characters/knight_f_run_anim_f2.png" id="7_oclif"]
+[ext_resource type="Texture2D" uid="uid://b63idj3cr6kxk" path="res://assets/sprites/entities/characters/knight_f_run_anim_f3.png" id="8_l6eu7"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3nixf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_l2w11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_c201f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_xna1j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_1naxn")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_fd7jq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_0810f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_oclif")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_l6eu7")
+}],
+"loop": true,
+"name": &"run",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_fd7jq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_oclif")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_l6eu7")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 4.0
+}]
+
+[node name="Knigth" type="Node2D"]
+position = Vector2(0, -14)
+script = ExtResource("1_c201f")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_3nixf")
+animation = &"run"
+frame_progress = 0.73448974
