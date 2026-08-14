@@ -1,6 +1,6 @@
-﻿Microsoft Visual Studio Solution File, Format Version 12.00
+Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 2012
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Madness Area 2", "Madness Area 2.csproj", "{74AFDF0B-5FAA-4929-94FA-212FE388977E}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Madness Dungeon", "Madness Dungeon.csproj", "{74AFDF0B-5FAA-4929-94FA-212FE388977E}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

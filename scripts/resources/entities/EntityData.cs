@@ -12,6 +12,7 @@ public abstract partial class EntityData : Resource{
 	[Export] public float Walk_Speed {get; set; } = 0.0f;
 	[Export] public float Run_Speed {get; set; } = 0.0f;
 	
+	[ExportGroup("Visual")]
 	[Export] public PackedScene Character_Animation {get; set; }
 	
 	[ExportGroup("Resistances")]

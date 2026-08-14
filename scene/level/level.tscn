@@ -1,7 +1,10 @@
-[gd_scene load_steps=2 format=3 uid="uid://bvm4oulvf56tc"]
+[gd_scene load_steps=3 format=3 uid="uid://dvq8m758nd5sv"]
 
-[ext_resource type="PackedScene" uid="uid://baqhjt617evar" path="res://scene/level/map.tscn" id="1_1c01b"]
+[ext_resource type="PackedScene" uid="uid://baqhjt617evar" path="res://scene/level/map.tscn" id="1_hm7p5"]
+[ext_resource type="PackedScene" uid="uid://crypw1sr8x8x0" path="res://scene/actors/player.tscn" id="2_5lpb7"]
 
 [node name="Level" type="Node2D"]
 
-[node name="Map" parent="." instance=ExtResource("1_1c01b")]
+[node name="Map" parent="." instance=ExtResource("1_hm7p5")]
+
+[node name="Player" parent="." instance=ExtResource("2_5lpb7")]
