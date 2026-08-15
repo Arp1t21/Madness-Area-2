@@ -15,6 +15,12 @@ public abstract partial class EntityData : Resource{
 	[ExportGroup("Visual")]
 	[Export] public PackedScene Character_Animation {get; set; }
 	
+	[ExportGroup("CollisionShape2D")]
+	[Export] public float Position_X {get; set; } = 0.0f;
+	[Export] public float Position_Y {get; set; } = 0.0f;
+	[Export] public float Scale_X {get; set; } = 0.0f;
+	[Export] public float Scale_Y {get; set; } = 0.0f;
+	
 	[ExportGroup("Resistances")]
 	[Export] public float Bullet_Resistance {get; set; } = 0.0f;
 	[Export] public float Melee_Resistance {get; set; } = 0.0f;

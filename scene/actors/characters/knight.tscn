@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://dev6hl2h71sls"]
+[gd_scene load_steps=11 format=3 uid="uid://dev6hl2h71sls"]
 
 [ext_resource type="Texture2D" uid="uid://e1m74t117g4r" path="res://assets/sprites/entities/characters/knight_f_idle_anim_f0.png" id="1_l2w11"]
 [ext_resource type="Texture2D" uid="uid://u5hog4cbgd84" path="res://assets/sprites/entities/characters/knight_f_idle_anim_f1.png" id="2_c201f"]
@@ -60,6 +60,8 @@ animations = [{
 "speed": 4.0
 }]
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1dxom"]
+
 [node name="Knigth" type="Node2D"]
 position = Vector2(0, -14)
 
@@ -68,4 +70,9 @@ position = Vector2(0, -14)
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_3nixf")
 animation = &"run"
-frame_progress = 0.73448974
+frame_progress = 0.5550362
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.5, 6)
+scale = Vector2(0.55, 0.53)
+shape = SubResource("CapsuleShape2D_1dxom")
