@@ -11,7 +11,7 @@ Data = ExtResource("2_s6lp3")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="HitBox" type="CollisionShape2D" parent="."]
 
 [node name="VisualContainer" type="Node2D" parent="."]
 

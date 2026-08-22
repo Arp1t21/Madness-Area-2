@@ -9,22 +9,26 @@ public partial class Player : CharacterBody2D
 	private CollisionShape2D _playerCollider;
 	private Node2D _visualContainer;
 	
+	private float Current_Health {get; set; } = 0.0f;
+	
 	public override void _Ready() {
 		
-		_playerCollider = GetNode<CollisionShape2D>("CollisionShape2D");
+		_playerCollider = GetNode<CollisionShape2D>("HitBox");
 		_visualContainer = GetNode<Node2D>("VisualContainer");
 		
 		if (Data != null) {
-			ApplyBaseSettings(Data);
+			ApplyPlayerData(Data);
 		} else {
 			GD.Print("There is no data resource in player.tscn");
 		}
 	}
 	
-	public void ApplyBaseSettings(PlayerData data) {
+	public void ApplyPlayerData(PlayerData data) {
 		Data = data;
 		
 		if(data.Character_Scene != null) {
+			Current_Health = data.Max_Health;
+			
 			Node2D visualInstance = data.Character_Scene.Instantiate<Node2D>();
 			_visualContainer.AddChild(visualInstance);
 			
@@ -38,6 +42,7 @@ public partial class Player : CharacterBody2D
 				templateCollider.QueueFree();
 				
 			}
+			
 		} else {
 			GD.Print("There is no Character_Animation");
 		}
