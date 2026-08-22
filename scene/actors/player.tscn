@@ -1,10 +1,21 @@
-[gd_scene load_steps=3 format=3 uid="uid://crypw1sr8x8x0"]
+[gd_scene load_steps=4 format=3 uid="uid://crypw1sr8x8x0"]
 
 [ext_resource type="Script" uid="uid://cqwj55pu62m55" path="res://scripts/entity/player/Player.cs" id="1_8b6wf"]
 [ext_resource type="Resource" uid="uid://c2bktdjxs0ugf" path="res://data/characters/knight.tres" id="2_s6lp3"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s6lp3"]
 
 [node name="Player" type="CharacterBody2D"]
 script = ExtResource("1_8b6wf")
 Data = ExtResource("2_s6lp3")
 
 [node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+
+[node name="VisualContainer" type="Node2D" parent="."]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="VisualContainer"]
+sprite_frames = SubResource("SpriteFrames_s6lp3")
+
+[node name="Sprite2D" type="Sprite2D" parent="VisualContainer"]

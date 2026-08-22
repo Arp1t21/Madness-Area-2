@@ -1,5 +1,6 @@
-[gd_resource type="Resource" script_class="PlayerData" load_steps=2 format=3 uid="uid://c2bktdjxs0ugf"]
+[gd_resource type="Resource" script_class="PlayerData" load_steps=3 format=3 uid="uid://c2bktdjxs0ugf"]
 
+[ext_resource type="PackedScene" uid="uid://dev6hl2h71sls" path="res://scene/actors/characters/knight.tscn" id="1_0gch8"]
 [ext_resource type="Script" uid="uid://cbo5b1x18o2ig" path="res://scripts/resources/entities/PlayerData.cs" id="1_5owmk"]
 
 [resource]
@@ -9,4 +10,5 @@ Max_Health = 80.0
 Health_Regen = 0.1
 Walk_Speed = 70.0
 Run_Speed = 120.0
+Character_Scene = ExtResource("1_0gch8")
 metadata/_custom_type_script = "uid://cbo5b1x18o2ig"

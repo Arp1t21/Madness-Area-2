@@ -6,11 +6,14 @@ public partial class Player : CharacterBody2D
 {
 	[Export] public PlayerData Data {get; set; }
 	
-	[Export] public PackedScene Character_Animation {get; set; }
-	
-	public float Current_Health {get; private set; }
+	private CollisionShape2D _playerCollider;
+	private Node2D _visualContainer;
 	
 	public override void _Ready() {
+		
+		_playerCollider = GetNode<CollisionShape2D>("CollisionShape2D");
+		_visualContainer = GetNode<Node2D>("VisualContainer");
+		
 		if (Data != null) {
 			ApplyBaseSettings(Data);
 		} else {
@@ -20,10 +23,21 @@ public partial class Player : CharacterBody2D
 	
 	public void ApplyBaseSettings(PlayerData data) {
 		Data = data;
-		Current_Health = data.Max_Health;
 		
-		if(data.Character_Animation != null) {
-			Character_Animation = data.Character_Animation;
+		if(data.Character_Scene != null) {
+			Node2D visualInstance = data.Character_Scene.Instantiate<Node2D>();
+			_visualContainer.AddChild(visualInstance);
+			
+			CollisionShape2D templateCollider = visualInstance.GetNodeOrNull<CollisionShape2D>("ColliderTemplate");
+			
+			if(templateCollider != null && _playerCollider != null){
+				_playerCollider.Shape = templateCollider.Shape;
+				_playerCollider.Position = templateCollider.Position;
+				_playerCollider.Scale = templateCollider.Scale;
+				
+				templateCollider.QueueFree();
+				
+			}
 		} else {
 			GD.Print("There is no Character_Animation");
 		}
